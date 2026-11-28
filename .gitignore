@@ -1,0 +1,42 @@
+# ==== Secretos y configuración local (NUNCA subir) ====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yml
+application-local.properties
+
+# ==== Java / Maven (backend) ====
+backend/target/
+*.class
+*.log
+hs_err_pid*
+.mvn/wrapper/maven-wrapper.jar
+
+# ==== Node / Angular (frontend) ====
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+npm-debug.log*
+
+# ==== Terraform (infra) ====
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.lock.hcl.bak
+
+# ==== IDEs y sistema operativo ====
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# ==== Claude Code (configuración personal) ====
+.claude/settings.local.json

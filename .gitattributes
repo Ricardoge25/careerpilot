@@ -1,0 +1,13 @@
+# Normaliza finales de línea: en el repo siempre LF; Git convierte al hacer checkout.
+* text=auto eol=lf
+
+# Scripts de Windows necesitan CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binarios: no tocar
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jar binary

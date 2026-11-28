@@ -1,0 +1,117 @@
+# ROADMAP — CareerPilot
+
+Ritmo previsto: **~10 h/semana**. Cada tarea dura **1-3 h** y tiene un criterio de *Hecho cuando* verificable
+y el concepto principal que se aprende. Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente.
+
+| Hito | Objetivo | Semanas estimadas |
+|---|---|---|
+| v0.1 | Cimientos + "hola mundo" desplegado de punta a punta | 1-2 |
+| v0.2 | Base de datos + registro/login JWT | 3-5 |
+| v0.3 | Tracker Kanban de postulaciones | 6-8 |
+| v0.4 | CV en PDF → texto → fragmentos + embeddings | 9-10 |
+| v0.5 | Análisis de vacante + match semántico explicado | 11-13 |
+| v1 | MVP publicable (pulido, seguridad, demo) | 14-15 |
+| v2 | IA avanzada, observabilidad, MCP, AWS | 16+ |
+
+---
+
+## v0.1 — Cimientos y "hola mundo" desplegado (semanas 1-2)
+
+**Meta de la semana 1:** una página en Netlify que llama a `/api/health` en Render y muestra "OK".
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 0.1.1 ✅ | Sesión 1: alcance, estructura, CLAUDE.md, ROADMAP, ARCHITECTURE, ADRs, guía de instalación | 2 | Los documentos existen en `docs/` | Monorepo, ADR, planificación |
+| 0.1.2 ⬜ | Instalar herramientas (ver SETUP-WINDOWS) | 2 | Todos los comandos de verificación muestran la versión esperada | Toolchain Java/Node/Docker |
+| 0.1.3 ⬜ | `git init`, primer commit y repo público en GitHub con `gh` | 1 | El repo se ve en github.com con los docs | Git: init, add, commit, remote, push |
+| 0.1.4 ⬜ | Generar backend con Spring Initializr (Web, Actuator) + endpoint `GET /api/health` | 2 | `mvnw spring-boot:run` y `curl localhost:8080/api/health` → `{"status":"UP"}` | Spring Boot, `@RestController`, Maven wrapper |
+| 0.1.5 ⬜ | Primer test con JUnit 5 + `@WebMvcTest` del endpoint | 1 | `mvnw test` → `BUILD SUCCESS`, 1 test verde | JUnit 5, MockMvc, AAA (Arrange-Act-Assert) |
+| 0.1.6 ⬜ | Generar frontend con `npx @angular/cli@22` (standalone, zoneless, strict) + `.nvmrc` (24) + Tailwind + Material | 2 | `npm start` muestra la página en `localhost:4200` | Angular CLI, componentes standalone |
+| 0.1.7 ⬜ | Servicio Angular que llama `/api/health` con `HttpClient` y muestra el estado con signals; CORS en backend | 2 | La página muestra "Servidor: OK" en local | `HttpClient`, signals, CORS, proxy de dev |
+| 0.1.8 ⬜ | Dockerfile multi-stage del backend con JVM ajustada a 512 MB | 2 | `docker run -m 512m` arranca y responde `/api/health` | Docker, capas, `MaxRAMPercentage` |
+| 0.1.9 ⬜ | Desplegar backend en Render Free (Docker) | 1-2 | `https://<app>.onrender.com/api/health` responde | PaaS, variables de entorno, cold start |
+| 0.1.10 ⬜ | Desplegar frontend en Netlify con `environment.prod.ts` apuntando a Render + aviso "despertando servidor" | 2 | La URL de Netlify muestra OK (tras el aviso si estaba dormido) | Builds de producción, environments, UX de cold start |
+| 0.1.11 ⬜ | CI en GitHub Actions: build + test de backend y frontend en cada PR | 2 | Un PR muestra los checks en verde | CI, workflows YAML, cachés |
+| 0.1.12 ⬜ | CD: publicar imagen en GHCR y disparar deploy de Render (deploy hook) al mergear a `main` | 2 | Merge a `main` → nueva versión desplegada sola | CD, registry de contenedores, secrets de GitHub |
+
+## v0.2 — Base de datos y autenticación (semanas 3-5)
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 0.2.1 ⬜ | `infra/docker/docker-compose.yml` con PostgreSQL + pgvector | 1 | `docker compose up -d` y `psql` muestra `CREATE EXTENSION vector` OK | Docker Compose, volúmenes, puertos |
+| 0.2.2 ⬜ | Conectar Spring Data JPA + Flyway; migración `V1__create_users.sql` | 2 | Al arrancar, Flyway aplica V1 y la tabla existe | ORM, entidades, migraciones versionadas |
+| 0.2.3 ⬜ | Test de integración con Testcontainers del repositorio de usuarios | 2 | `mvnw verify` levanta un Postgres temporal y pasa | Testcontainers, `@DataJpaTest` |
+| 0.2.4 ⬜ | `POST /api/auth/register` con validación y BCrypt | 2 | Registrar dos veces el mismo email → 409 con `ProblemDetail` | DTO `record`, Jakarta Validation, hashing |
+| 0.2.5 ⬜ | `POST /api/auth/login` que emite JWT; filtro de seguridad stateless | 3 | Endpoint protegido: 401 sin token, 200 con token | Spring Security, JWT, filtros |
+| 0.2.6 ⬜ | springdoc-openapi con esquema Bearer | 1 | Swagger UI en `/swagger-ui.html` permite autorizar y probar | OpenAPI, documentación de APIs |
+| 0.2.7 ⬜ | Angular: páginas de registro/login con Reactive Forms + Material | 3 | Puedo registrarme e iniciar sesión desde la UI | Reactive Forms, validadores, routing |
+| 0.2.8 ⬜ | Angular: `AuthService` con signals, interceptor JWT, `authGuard` | 2 | Rutas privadas redirigen a login; el token viaja en cada request | Interceptores funcionales, guards |
+| 0.2.9 ⬜ | Producción: base en Neon Free + variables en Render | 1-2 | Registro/login funcionan en la URL pública | Gestión de secretos, connection strings |
+
+## v0.3 — Tracker Kanban (semanas 6-8)
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 0.3.1 ⬜ | Migración + entidad `JobApplication` (empresa, cargo, URL, estado enum, fechas, notas) ligada al usuario | 2 | Tabla creada; test de repositorio verde | Relaciones JPA, enums, auditoría de fechas |
+| 0.3.2 ⬜ | CRUD REST `/api/applications` (solo datos del usuario autenticado) | 3 | Tests: un usuario no puede ver/editar los de otro (403/404) | Autorización por propietario, paginación |
+| 0.3.3 ⬜ | `PATCH /api/applications/{id}/status` con historial de cambios | 2 | Cambiar estado guarda fecha del cambio | Diseño de endpoints, eventos de dominio simples |
+| 0.3.4 ⬜ | Angular: tablero Kanban de 5 columnas con CDK Drag & Drop | 3 | Arrastrar una tarjeta cambia su estado en la BD | Angular CDK, `computed()` para agrupar |
+| 0.3.5 ⬜ | Diálogo de crear/editar con notas y fechas (Material Dialog + Datepicker) | 2 | Crear, editar y borrar desde la UI | Material Dialog, formularios con fechas |
+| 0.3.6 ⬜ | Actualización optimista + manejo de errores con snackbar | 2 | Si el backend falla, la tarjeta vuelve a su columna y aparece aviso | UX optimista, rollback de estado |
+
+## v0.4 — CV → texto → fragmentos + embeddings (semanas 9-10)
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 0.4.1 ⬜ | Añadir Spring AI 2.0 + Ollama; perfil `dev` con `nomic-embed-text` | 2 | Test manual: generar un embedding y ver su dimensión (768) | Spring AI, `EmbeddingModel`, qué es un embedding |
+| 0.4.2 ⬜ | `POST /api/cv` (multipart, máx. 2 MB, solo PDF) → extraer texto con el lector PDF de Spring AI | 2 | Subir un PDF devuelve el número de páginas y caracteres | Multipart, validación de archivos, PDF parsing |
+| 0.4.3 ⬜ | Chunking del texto (por tokens con solapamiento) | 2 | Test unitario: un texto largo produce N fragmentos con solape | Chunking, `TokenTextSplitter` |
+| 0.4.4 ⬜ | Guardar fragmentos en `PgVectorStore` con metadatos del usuario; el PDF no se guarda (ADR-0004) | 2 | Tabla `vector_store` tiene filas del usuario | Vector store, pgvector, índice HNSW |
+| 0.4.5 ⬜ | Búsqueda semántica de prueba `GET /api/cv/search?q=` filtrando por usuario | 1 | Buscar "Angular" devuelve los fragmentos relevantes | Similaridad coseno, filtros de metadatos |
+| 0.4.6 ⬜ | Angular: subida de CV con progreso y vista del texto extraído | 2 | Subo el CV desde la UI y veo el resumen | Upload con progreso, `HttpEvent` |
+
+## v0.5 — Análisis de vacante y match semántico (semanas 11-13)
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 0.5.1 ⬜ | Definir `JobRequirements` (record) y extractor con `ChatClient` + salida estructurada | 3 | Pegar una vacante devuelve JSON válido (skills, seniority, modalidad, salario) | Prompting, structured output, JSON Schema |
+| 0.5.2 ⬜ | Prompts en español versionados en `resources/prompts/` + 5 vacantes de ejemplo | 2 | Los 5 ejemplos producen JSON que pasa validación | Ingeniería de prompts, few-shot |
+| 0.5.3 ⬜ | Caché por hash SHA-256 del texto de la vacante | 1 | La segunda llamada idéntica no invoca al modelo (log lo confirma) | Caché, idempotencia, ahorro de cuota |
+| 0.5.4 ⬜ | Match: por cada skill requerida, buscar evidencia en los fragmentos del CV (umbral de similitud) | 3 | Se obtiene lista de "cumplo / me falta" con fragmento de evidencia | RAG, retrieval, umbrales |
+| 0.5.5 ⬜ | Score ponderado + explicación generada por el LLM ("qué destacar") | 2 | Respuesta incluye score 0-100 y 3 recomendaciones citando el CV | Scoring explicable, grounding |
+| 0.5.6 ⬜ | Perfil `gemini`: Flash-Lite para extracción; reintentos con backoff ante 429; timeouts | 2 | Simulando 429, se reintenta y finalmente responde o da error claro | Resiliencia, Spring Retry, rate limits |
+| 0.5.7 ⬜ | Cuota diaria de análisis por usuario (p. ej. 10/día) | 2 | El 11.º análisis del día responde 429 con mensaje en español | Rate limiting de negocio |
+| 0.5.8 ⬜ | Angular: pantalla "Analizar vacante" con resultado visual y botón "Guardar en tracker" | 3 | Flujo completo desde la UI | Componentes de presentación, chips, progreso |
+
+## v1 — MVP publicable (semanas 14-15)
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 1.1 ⬜ | Revisión de seguridad (`/security-review`), CORS estricto, headers, límites de tamaño | 2 | Sin hallazgos críticos | OWASP Top 10 básico |
+| 1.2 ⬜ | Manejo de errores y estados vacíos/cargando en toda la UI | 2 | Ninguna pantalla queda en blanco ante errores | UX de errores |
+| 1.3 ⬜ | Cuenta demo con datos de ejemplo + botón "Probar demo" | 2 | Un reclutador entra sin registrarse | Seeds, perfiles |
+| 1.4 ⬜ | README con GIF, diagrama, badges de CI y enlace a la demo | 2 | README listo para portafolio | Comunicación técnica |
+| 1.5 ⬜ | Etiqueta `v1.0.0` + release notes + post de LinkedIn | 1 | Release publicada en GitHub | SemVer, releases |
+
+## v2 — IA avanzada, observabilidad y cloud (semana 16+)
+
+| # | Tarea | h | Hecho cuando | Aprendo |
+|---|---|---|---|---|
+| 2.1 ⬜ | Registro de tokens, costo estimado y latencia por request (tabla + advisor de Spring AI) | 3 | Cada llamada IA deja una fila con tokens y ms | Observabilidad de LLMs |
+| 2.2 ⬜ | Dataset de evals (20-30 vacantes etiquetadas a mano) | 3 | `evals/dataset/*.json` con respuestas esperadas | Datasets de evaluación |
+| 2.3 ⬜ | Métricas del extractor (precisión/recall de skills) y del match | 3 | Comando de evals imprime tabla de métricas | Evals, métricas de calidad |
+| 2.4 ⬜ | Chat de preparación de entrevista con streaming SSE | 3 | Las respuestas aparecen token a token en Angular | SSE, `Flux`, streaming |
+| 2.5 ⬜ | Memoria del chat por postulación | 2 | El chat recuerda la vacante y el CV | Chat memory |
+| 2.6 ⬜ | Dashboard de brechas: skills más pedidas vs. las mías | 3 | Gráfico con top 10 skills faltantes | Agregaciones SQL, gráficos |
+| 2.7 ⬜ | Servidor MCP que expone el tracker (listar/crear postulaciones) | 3 | Claude Desktop puede consultar mi tracker | MCP, `@McpTool` |
+| 2.8 ⬜ | Terraform: backend remoto + AWS Budgets + red | 3 | `terraform plan` limpio; alerta de presupuesto creada | IaC, Budgets, VPC |
+| 2.9 ⬜ | Terraform: S3 + CloudFront (front), ECR + ECS/EC2 (back), RDS, Secrets Manager, CloudWatch | 3×3 | Demo funcionando en AWS | Servicios AWS (vocabulario Cloud Practitioner) |
+| 2.10 ⬜ | Ventana de despliegue AWS + `terraform destroy` documentado | 2 | Factura en 0 USD confirmada en Billing | Modelo de precios, gobernanza de costos |
+
+---
+
+## Registro de sesiones
+
+| Fecha | Sesión | Qué se hizo | Siguiente paso |
+|---|---|---|---|
+| 2026-11-27 | 1 | Alcance definido; estructura de monorepo; CLAUDE.md, ROADMAP, ARCHITECTURE, SETUP-WINDOWS, ADR 0001-0004, apunte 00; plugins de Claude Code instalados | 0.1.2 instalar herramientas → 0.1.3 primer commit y repo en GitHub |
