@@ -22,10 +22,10 @@ y el concepto principal que se aprende. Leyenda: ✅ hecho · 🔄 en curso · �
 | # | Tarea | h | Hecho cuando | Aprendo |
 |---|---|---|---|---|
 | 0.1.1 ✅ | Sesión 1: alcance, estructura, CLAUDE.md, ROADMAP, ARCHITECTURE, ADRs, guía de instalación | 2 | Los documentos existen en `docs/` | Monorepo, ADR, planificación |
-| 0.1.2 ⬜ | Instalar herramientas (ver SETUP-WINDOWS) | 2 | Todos los comandos de verificación muestran la versión esperada | Toolchain Java/Node/Docker |
-| 0.1.3 ⬜ | `git init`, primer commit y repo público en GitHub con `gh` | 1 | El repo se ve en github.com con los docs | Git: init, add, commit, remote, push |
-| 0.1.4 ⬜ | Generar backend con Spring Initializr (Web, Actuator) + endpoint `GET /api/health` | 2 | `mvnw spring-boot:run` y `curl localhost:8080/api/health` → `{"status":"UP"}` | Spring Boot, `@RestController`, Maven wrapper |
-| 0.1.5 ⬜ | Primer test con JUnit 5 + `@WebMvcTest` del endpoint | 1 | `mvnw test` → `BUILD SUCCESS`, 1 test verde | JUnit 5, MockMvc, AAA (Arrange-Act-Assert) |
+| 0.1.2 ✅ | Instalar herramientas (ver SETUP-WINDOWS) | 2 | Todos los comandos de verificación muestran la versión esperada | Toolchain Java/Node/Docker |
+| 0.1.3 ✅ | `git init`, primer commit y repo público en GitHub con `gh` | 1 | El repo se ve en github.com con los docs | Git: init, add, commit, remote, push |
+| 0.1.4 ✅ | Generar backend con Spring Initializr (Web, Actuator) + endpoint `GET /api/health` | 2 | `mvnw spring-boot:run` y `curl localhost:8080/api/health` → `{"status":"UP"}` | Spring Boot, `@RestController`, Maven wrapper |
+| 0.1.5 🔄 | Primer test con JUnit 5 + `@WebMvcTest` del endpoint | 1 | `mvnw test` → `BUILD SUCCESS`, 1 test verde | JUnit 5, MockMvc, AAA (Arrange-Act-Assert) |
 | 0.1.6 ⬜ | Generar frontend con `npx @angular/cli@22` (standalone, zoneless, strict) + `.nvmrc` (24) + Tailwind + Material | 2 | `npm start` muestra la página en `localhost:4200` | Angular CLI, componentes standalone |
 | 0.1.7 ⬜ | Servicio Angular que llama `/api/health` con `HttpClient` y muestra el estado con signals; CORS en backend | 2 | La página muestra "Servidor: OK" en local | `HttpClient`, signals, CORS, proxy de dev |
 | 0.1.8 ⬜ | Dockerfile multi-stage del backend con JVM ajustada a 512 MB | 2 | `docker run -m 512m` arranca y responde `/api/health` | Docker, capas, `MaxRAMPercentage` |
@@ -115,3 +115,4 @@ y el concepto principal que se aprende. Leyenda: ✅ hecho · 🔄 en curso · �
 | Fecha | Sesión | Qué se hizo | Siguiente paso |
 |---|---|---|---|
 | 2026-11-27 | 1 | Alcance definido; estructura de monorepo; CLAUDE.md, ROADMAP, ARCHITECTURE, SETUP-WINDOWS, ADR 0001-0004, apunte 00; plugins de Claude Code instalados | 0.1.2 instalar herramientas → 0.1.3 primer commit y repo en GitHub |
+| 2026-11-29 | 2 | Herramientas instaladas y repo público en GitHub; backend generado con Initializr (Spring Boot 4.1.3, Java 21) y reubicado en `backend/`; `GET /api/health` creado por el autor; proyecto abierto en IntelliJ (Maven integrado, por incompatibilidad con el wrapper); ADR-0006; apunte 01; skill find-skills instalada | Commit + PR de `feat/backend-health` → 0.1.5 test con `@WebMvcTest`. Pendiente: instalar `jdtls` para el plugin jdtls-lsp; mini reto del ADR-0005 |
