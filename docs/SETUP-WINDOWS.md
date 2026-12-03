@@ -312,8 +312,41 @@ npm install -g typescript typescript-language-server
 
 ✅ `typescript-language-server --version` muestra una versión.
 
-Para **jdtls** (servidor de lenguaje Java de Eclipse) lo instalaremos en la tarea 0.1.4, cuando exista el
-backend, siguiendo las instrucciones vigentes del plugin (necesita el JDK 21 del paso 1).
+### jdtls (servidor de lenguaje Java de Eclipse)
+
+Requiere Java 21+ (`JAVA_HOME`, paso 1) y Python 3.9+ (el lanzador `jdtls` es un script de Python).
+Versión instalada: **1.63.0** ([milestones oficiales](https://download.eclipse.org/jdtls/milestones/)).
+
+```powershell
+curl.exe -L -o "$env:TEMP\jdtls.tar.gz" https://download.eclipse.org/jdtls/milestones/1.63.0/jdt-language-server-1.63.0-202610191322.tar.gz
+```
+
+Compara la huella con la publicada por Eclipse (deben coincidir):
+
+```powershell
+curl.exe -sL https://download.eclipse.org/jdtls/milestones/1.63.0/jdt-language-server-1.63.0-202610191322.tar.gz.sha256
+```
+
+```powershell
+(Get-FileHash "$env:TEMP\jdtls.tar.gz" -Algorithm SHA256).Hash
+```
+
+Descomprime y añade `bin` al `PATH` de tu usuario:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\jdtls"
+```
+
+```powershell
+tar -xzf "$env:TEMP\jdtls.tar.gz" -C "$env:LOCALAPPDATA\jdtls"
+```
+
+```powershell
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User").TrimEnd(";") + ";$env:LOCALAPPDATA\jdtls\bin", "User")
+```
+
+✅ En una terminal **nueva**, `jdtls --help` muestra `usage: jdtls [-h] ...`. Reinicia la app de Claude para
+que el plugin lo encuentre.
 
 ## 10. Cuentas gratuitas (crear cuando lleguemos a cada tarea)
 

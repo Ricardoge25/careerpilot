@@ -91,14 +91,24 @@ IntelliJ falló al importar con `No implementation for ArtifactHandlerManager wa
 | `.\mvnw.cmd spring-boot:run` | Compila y arranca la API en `localhost:8080`. Ctrl + C la detiene. |
 | `curl.exe -i http://localhost:8080/api/health` | Hace GET y muestra cabeceras (`-i`) y cuerpo. Usamos `curl.exe` porque `curl` en PowerShell 5.1 es un alias de otro comando. |
 
-Comandos de git de esta tarea (primera vez que aparecen) se explican en el paso 8 de la sesión:
-`git add`, `git commit`, `git push -u origin <rama>` y `gh pr create`. Márcalos aquí cuando los uses:
-- [ ] `git switch -c feat/backend-health` (crear y cambiar de rama; ya hecho)
-- [ ] `git add` / `git commit`
-- [ ] `git push -u origin feat/backend-health`
-- [ ] `gh pr create`
+Comandos de git de esta tarea (primera vez que aparecen), todos usados al integrar el PR #1:
+- [x] `git switch -c feat/backend-health` (crear y cambiar de rama)
+- [x] `git add` / `git commit`
+- [x] `git push -u origin feat/backend-health`
+- [x] `gh pr create`
 
-## 5. Mini reto (15-30 min)
+## 5. Mini reto (15-30 min) ✅ completado (rama `feat/backend-version`)
+
+Archivos que resultaron: `common/health/VersionResponse.java`, `common/health/VersionController.java` y la
+clave `app.version` en `application.yaml`.
+
+Lecciones al resolverlo:
+- El marcador de `@Value` necesita llaves: `"${app.version}"`. Sin ellas (`"$app.version"`) Spring entrega el
+  texto literal y **no falla al arrancar**.
+- La clave debe coincidir con la jerarquía del YAML (`app:` → `version:` = `app.version`).
+- Con campos `final`, el constructor debe asignarlos (`this.version = version;`) o no compila.
+
+Enunciado original:
 
 **Crea `GET /api/version`** que devuelva `{"name":"careerpilot-backend","version":"0.0.1-SNAPSHOT"}`.
 

@@ -1,7 +1,8 @@
 # ROADMAP — CareerPilot
 
 Ritmo previsto: **~10 h/semana**. Cada tarea dura **1-3 h** y tiene un criterio de *Hecho cuando* verificable
-y el concepto principal que se aprende. Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente.
+y el concepto principal que se aprende. Los mini retos de los apuntes son trozos reales de la tarea actual o
+siguiente (no ejercicios aislados). Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente.
 
 | Hito | Objetivo | Semanas estimadas |
 |---|---|---|
@@ -117,3 +118,4 @@ y el concepto principal que se aprende. Leyenda: ✅ hecho · 🔄 en curso · �
 | 2026-11-27 | 1 | Alcance definido; estructura de monorepo; CLAUDE.md, ROADMAP, ARCHITECTURE, SETUP-WINDOWS, ADR 0001-0004, apunte 00; plugins de Claude Code instalados | 0.1.2 instalar herramientas → 0.1.3 primer commit y repo en GitHub |
 | 2026-11-29 | 2 | Herramientas instaladas y repo público en GitHub; backend generado con Initializr (Spring Boot 4.1.3, Java 21) y reubicado en `backend/`; `GET /api/health` creado por el autor; proyecto abierto en IntelliJ (Maven integrado, por incompatibilidad con el wrapper); ADR-0006; apunte 01; skill find-skills instalada | Commit + PR de `feat/backend-health` → 0.1.5 test con `@WebMvcTest`. Pendiente: instalar `jdtls` para el plugin jdtls-lsp; mini reto del ADR-0005 |
 | 2026-11-30 | 3 | PR #1 (`feat/backend-health`) integrado. 0.1.5: `HealthControllerTest` con `@WebMvcTest` + `MockMvc` (patrón AAA); verificado el import nuevo de Boot 4 (`org.springframework.boot.webmvc.test.autoconfigure`); `mvnw test` → 2 tests verdes; test roto a propósito para leer el fallo; apunte 02 | Push + PR de `feat/health-test` → 0.1.6 generar frontend Angular 22. Pendiente: `jdtls`; mini retos de los apuntes 01 y 02 |
+| 2026-12-03 | 4 | PR #2 (`feat/health-test`) integrado. Pendientes cerrados: `jdtls` 1.63.0 instalado (ver SETUP-WINDOWS §9); mini retos 01 y 02: `GET /api/version` (config con `@Value`) y su test con `MockMvcTester`; `mvnw test` → 3 tests verdes. Nueva regla: los mini retos son trozos reales del roadmap | Commits + PR de `feat/backend-version` → 0.1.6 generar frontend Angular 22. Pendiente: comprobar que el plugin jdtls-lsp carga en una sesión nueva |

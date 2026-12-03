@@ -143,7 +143,10 @@ TypeScript desde cero; estudiando AWS Cloud Practitioner). Dedica ~10 h/semana. 
    - El flujo completo de un request (clic en Angular → backend → base de datos → vuelta).
    - Conceptos usados (Java, Spring, Angular, TypeScript, IA, DevOps) con ejemplos simples y el módulo de
      curso relacionado.
-   - Un **mini reto de 15-30 min** con pistas para implementar solo.
+   - Un **mini reto de 15-30 min** con pistas para implementar solo. **El reto debe hacer avanzar el
+     proyecto:** es un trozo real y pequeño de la tarea actual o de la siguiente del ROADMAP, que se integra
+     en `main`. Nada de ejercicios aislados solo para practicar un concepto, ni variantes que el proyecto no
+     necesite.
    - **2-3 preguntas de entrevista técnica** con respuesta modelo.
 5. **Explicar cada comando de git la primera vez** que aparece (y marcarlo en el apunte).
 6. Decisiones de arquitectura relevantes → **ADR corto** en `docs/adr/`.

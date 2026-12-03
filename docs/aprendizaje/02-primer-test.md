@@ -116,9 +116,26 @@ Comandos de git (🆕 = primera vez en el proyecto):
 - [x] 🆕 `git diff --staged`: ver exactamente lo que entrará en el commit (salir del paginador con `q`).
 - [x] `git commit -m "test(health): add WebMvcTest for health endpoint"`: tipo `test` porque solo añade tests.
 - [x] 🆕 `git log --oneline -3`: últimos 3 commits, uno por línea.
-- [ ] `git push -u origin feat/health-test` y `gh pr create`.
+- [x] `git push -u origin feat/health-test` y `gh pr create` (PR #2, integrado).
+- [x] 🆕 `git diff --staged --stat`: resumen de archivos y líneas preparados.
+- [x] 🆕 `git branch -d <rama>`: borrar una rama local ya integrada (opcional).
 
-## 5. Mini reto (15-30 min)
+## 5. Mini reto (15-30 min) ✅ completado (rama `feat/backend-version`)
+
+Se aplicó `MockMvcTester` al endpoint nuevo `/api/version`, en `VersionControllerTest.java`, en vez de duplicar
+el test de health. `mvnw test` → 3 tests, `BUILD SUCCESS`.
+
+| | `MockMvc` (`HealthControllerTest`) | `MockMvcTester` (`VersionControllerTest`) |
+|---|---|---|
+| Petición | `mockMvc.perform(get(...))` | `mvc.get().uri(...).exchange()` |
+| Comprobación | `.andExpect(status().isOk())` | `assertThat(result).hasStatusOk()` |
+| JSON | `jsonPath("$.status").value(...)` | `bodyJson().extractingPath("$.name").isEqualTo(...)` |
+| Imports estáticos | Varios | Solo `assertThat` |
+| `throws Exception` | Necesario | No hace falta |
+
+Para los próximos tests del proyecto se puede usar cualquiera de los dos; conviene reconocer ambos.
+
+Enunciado original:
 
 **Reescribe el test con `MockMvcTester` (estilo AssertJ)**, la alternativa moderna que Spring Boot también
 autoconfigura en `@WebMvcTest`. Crea un segundo método en la misma clase, no borres el primero.
