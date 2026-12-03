@@ -1,3 +1,6 @@
 spring:
   application:
     name: careerpilot-backend
+
+app:
+  version: "0.0.1-SNAPSHOT"
