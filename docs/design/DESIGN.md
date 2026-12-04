@@ -56,30 +56,30 @@ Tailwind los lee (§6). Cada token tiene valor claro y oscuro; el navegador elig
 | Token M3 (`--mat-sys-…`) | Nombre | Claro | Oscuro | Uso | Contraste claro | Contraste oscuro |
 |---|---|---|---|---|---|---|
 | `primary` | Jacarandá | `#6B3FA0` | `#CDB4F5` | Botón principal, arco del indicador, enlaces, foco de campos | 7,0:1 sobre `surface` | 10:1 sobre `surface` |
-| `on-primary` | — | `#FFFFFF` | `#17121F` | Texto sobre `primary` | 7,4:1 | _(reto)_ |
+| `on-primary` | — | `#FFFFFF` | `#17121F` | Texto sobre `primary` | 7,4:1 | 10:1 |
 | `primary-container` | Lila claro | `#EDE4FA` | `#3A2F4A` | Navegación activa, chips "cumples", pista del indicador | — | — |
-| `on-primary-container` | — | `#4A2A75` | `#E7DAFB` | Texto sobre `primary-container` | 9,1:1 | _(reto)_ |
+| `on-primary-container` | — | `#4A2A75` | `#E7DAFB` | Texto sobre `primary-container` | 9,1:1 | 9,4:1 |
 | `tertiary` | Mango | `#F2A03D` | `#F6B866` | Chip de match, punto del indicador, botón flotante móvil. **Solo relleno** | — | — |
-| `on-tertiary` | — | `#1E1530` | `#1E1530` | Texto sobre mango | 8,2:1 | _(reto)_ |
+| `on-tertiary` | — | `#1E1530` | `#1E1530` | Texto sobre mango | 8,2:1 | 9,9:1 |
 | `tertiary-container` | Mango suave | `#FEF3E2` | `#3A2E1C` | Bloque "Qué destacar", aviso "despertando servidor" | — | — |
-| `on-tertiary-container` | — | `#1E1530` | `#F1ECF7` | Texto sobre `tertiary-container` | 15:1 | _(reto)_ |
+| `on-tertiary-container` | — | `#1E1530` | `#F1ECF7` | Texto sobre `tertiary-container` | 15:1 | 11,4:1 |
 | `surface` / `background` | Fondo | `#F7F5FB` | `#17121F` | Fondo de la app | — | — |
-| `on-surface` | Berenjena | `#1E1530` | `#F1ECF7` | Texto principal | 16:1 | _(reto)_ |
-| `on-surface-variant` | Ciruela gris | `#5B5368` | `#BFB4CF` | Texto secundario, metadatos, etiquetas de campos | 6,7:1 sobre `surface` | _(reto)_ |
+| `on-surface` | Berenjena | `#1E1530` | `#F1ECF7` | Texto principal | 16:1 | 15,8:1 |
+| `on-surface-variant` | Ciruela gris | `#5B5368` | `#BFB4CF` | Texto secundario, metadatos, etiquetas de campos | 6,7:1 sobre `surface` | 8,5:1 sobre tarjeta |
 | `surface-container-low` | Tarjeta | `#FFFFFF` | `#221A2E` | Tarjetas, paneles, barra lateral, diálogos | — | — |
 | `surface-container` | Columna | `#F0EBF7` | `#2D2439` | Columnas del Kanban, chips neutros | — | — |
 | `surface-container-high` | — | `#E9E4F1` | `#3A2F4A` | Fondos de bloques destacados neutros | — | — |
-| `outline` | Borde de campo | `#8A7F9C` | `#8F84A3` | Borde de campos y botones secundarios (≥ 3:1) | 3,7:1 sobre blanco | _(reto)_ |
+| `outline` | Borde de campo | `#8A7F9C` | `#8F84A3` | Borde de campos y botones secundarios (≥ 3:1) | 3,7:1 sobre blanco | 4,8:1 sobre tarjeta |
 | `outline-variant` | Divisor | `#E3DDEE` | `#3A2F4A` | Divisores y bordes decorativos | — | — |
-| `error` | Rojo | `#B3261E` | `#F2B8B5` | Texto y borde de error en campos | 6,6:1 sobre blanco | _(reto)_ |
+| `error` | Rojo | `#B3261E` | `#F2B8B5` | Texto y borde de error en campos | 6,6:1 sobre blanco | 9,8:1 sobre tarjeta |
 | `on-error` | — | `#FFFFFF` | `#601410` | Texto sobre `error` | — | — |
 | `error-container` | Rojo suave | `#FCEEEE` | `#8C1D18` | Fondo de tarjetas de error | — | — |
-| `on-error-container` | — | `#8C1D18` | `#F9DEDC` | Texto sobre `error-container` | 8,1:1 | _(reto)_ |
+| `on-error-container` | — | `#8C1D18` | `#F9DEDC` | Texto sobre `error-container` | 8,1:1 | 7,2:1 |
 | `inverse-surface` | Snackbar | `#322A3F` | `#F1ECF7` | Fondo del aviso breve | — | — |
-| `inverse-on-surface` | — | `#F1ECF7` | `#322A3F` | Texto del aviso breve | 11,7:1 | _(reto)_ |
-| `inverse-primary` | — | `#F6B866` | `#6B3FA0` | Acción del aviso breve ("Reintentar") | 7,8:1 | _(reto)_ |
+| `inverse-on-surface` | — | `#F1ECF7` | `#322A3F` | Texto del aviso breve | 11,7:1 | 11,7:1 |
+| `inverse-primary` | — | `#F6B866` | `#6B3FA0` | Acción del aviso breve ("Reintentar") | 7,8:1 | 6,4:1 |
 
-Las celdas _(reto)_ las completa el mini reto del apunte 03. Mínimos WCAG 2.2 AA: **4,5:1** para texto normal,
+Los pares del modo oscuro pasan todos AA. Mínimos WCAG 2.2 AA: **4,5:1** para texto normal,
 **3:1** para texto grande (≥ 24 px, o ≥ 18,66 px en negrita) y para bordes de controles e íconos.
 
 Reglas de color:
@@ -392,6 +392,6 @@ navegación. Un panel de administración queda fuera de v1.
 - [ ] **Símbolo del logo:** hoy es un mini indicador semicircular; puede confundirse con el indicador de match.
   Decidir antes de la 1.4 (README) si se mantiene o se cambia.
 - [ ] Verificar en la 0.1.7 lo marcado en §5 (`light-dark()` en `$overrides`, roles de `brand-family`).
-- [ ] Mini reto del apunte 03: completar la columna "Contraste oscuro" de §2.
+- [x] Mini reto del apunte 03: columna "Contraste oscuro" de §2 completada.
 - [ ] Variante "Editar postulación": mismo diálogo que "Nueva postulación" con los datos cargados y el botón
   "Eliminar" (no tiene maqueta propia).

@@ -105,7 +105,33 @@ En esta sesión no se ejecutó código. Comandos de git para cerrar (🆕 = prim
 - [ ] `git push -u origin docs/ui-design` y `gh pr create`.
 - [ ] 🆕 `gh pr view --web`: abre el PR en el navegador.
 
-## 5. Mini reto (15-30 min): completar el contraste del modo oscuro
+## 5. Mini reto (15-30 min): completar el contraste del modo oscuro ✅ (resuelto con Claude, rama `docs/dark-contrast`)
+
+### Solución paso a paso
+1. **Qué se compara:** cada color de texto contra el fondo donde se escribe. La fila `on-primary` es el texto
+   (`#17121F`) que va encima de `primary` (`#CDB4F5`), ambos de la columna "Oscuro".
+2. **Medir:** en WebAIM, el texto va en *Foreground* y el fondo en *Background*; se lee *Contrast Ratio*.
+3. **Comparar con el mínimo:** 4,5:1 para texto, 3:1 para bordes.
+
+| Fila | Texto (o borde) | Fondo | Resultado | Mínimo |
+|---|---|---|---|---|
+| `on-primary` | `#17121F` | `#CDB4F5` | 10:1 | 4,5 |
+| `on-primary-container` | `#E7DAFB` | `#3A2F4A` | 9,4:1 | 4,5 |
+| `on-tertiary` | `#1E1530` | `#F6B866` | 9,9:1 | 4,5 |
+| `on-tertiary-container` | `#F1ECF7` | `#3A2E1C` | 11,4:1 | 4,5 |
+| `on-surface` | `#F1ECF7` | `#17121F` | 15,8:1 | 4,5 |
+| `on-surface-variant` | `#BFB4CF` | `#221A2E` | 8,5:1 | 4,5 |
+| `outline` | `#8F84A3` | `#221A2E` | 4,8:1 | 3 |
+| `error` | `#F2B8B5` | `#221A2E` | 9,8:1 | 4,5 |
+| `on-error-container` | `#F9DEDC` | `#8C1D18` | 7,2:1 | 4,5 |
+| `inverse-on-surface` | `#322A3F` | `#F1ECF7` | 11,7:1 | 4,5 |
+| `inverse-primary` | `#6B3FA0` | `#F1ECF7` | 6,4:1 | 4,5 |
+
+Todas pasan, así que no hubo que cambiar ningún color. Los valores se calcularon con un script que aplica la
+fórmula de §3. El fondo oscuro más claro es en realidad `surface-container-high` (`#3A2F4A`), no la tarjeta:
+ahí `on-surface-variant` da 6,3:1 y `outline` cerca de 3,6:1, y ambos siguen pasando.
+
+### Enunciado original
 
 Es un trozo real de esta tarea: en `docs/design/DESIGN.md` §2, la columna **"Contraste oscuro"** tiene celdas
 `_(reto)_`. Complétalas y deja el documento listo para la 0.1.7.
