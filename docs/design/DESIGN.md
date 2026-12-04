@@ -110,7 +110,7 @@ Dos familias de Google Fonts (gratuitas, licencia OFL):
 | `title-medium` | Bricolage | 16–18 / 1,2 | 700 | 0 | Cargo en la tarjeta, encabezado de columna |
 | `body-large` | Figtree | 16 / 1,55 | 400 | 0 | Texto general, campos |
 | `body-medium` | Figtree | 14 / 1,5 | 400 | 0 | Texto secundario, ayudas |
-| `label-large` | Figtree | 15–16 | 700 | 0 | Botones |
+| `label-large` | Figtree | 14 | 600 | Material | Botones (valores de Material) |
 | `label-medium` | Figtree | 13 | 600 | 0 | Chips, metadatos, contadores |
 | Cifra del indicador | Bricolage | 60 / 1 | 800 | 0 | Número del match |
 
@@ -149,9 +149,9 @@ Verificado en la guía oficial de theming (material.angular.dev): `mat.theme()` 
 valores se pueden reemplazar con su parámetro `$overrides` o con `mat.theme-overrides()`.
 
 Pasos en la tarea 0.1.7:
-1. Generar las paletas a partir de los colores de marca:
-   `ng generate @angular/material:theme-color` (primario `#6B3FA0`, terciario `#F2A03D`). El schematic crea un
-   archivo SCSS con `$primary-palette` y `$tertiary-palette`.
+1. Generar las paletas a partir de los colores de marca (desde `frontend/`). El schematic crea
+   `src/styles/_theme-colors.scss` con `$primary-palette` y `$tertiary-palette`:
+   `npx ng generate @angular/material:theme-color --primary-color "#6B3FA0" --tertiary-color "#F2A03D" --directory "src/styles/" --include-high-contrast false --is-scss true`
 2. Escribir el tema. Las paletas generadas dan todos los tonos; los `$overrides` fijan los roles exactos de
    la tabla §2, para que la marca no dependa del algoritmo de tonos:
 
@@ -209,9 +209,9 @@ html.theme-dark { color-scheme: dark; }
 html.theme-light { color-scheme: light; }
 ```
 
-> **Verificar en la 0.1.7:** que `$overrides` acepte valores `light-dark(...)` (son texto CSS, deberían pasar tal
-> cual) y en qué roles tipográficos usa Material `brand-family`. Si algo no funciona, se ajusta aquí en el
-> mismo PR.
+> **Verificado en la 0.1.7:** `$overrides` acepta valores `light-dark(...)`. `brand-family` se aplica a
+> `headline-large`, pero no a `title-medium`, `label-large` ni `body-large` (usan `plain-family`). Donde la
+> tabla §3 pide Bricolage en `title-medium` se usa la clase `font-display`.
 
 Personalizar un componente de Material: **solo** con sus tokens (mixins `mat.<componente>-overrides`, según la
 documentación de cada componente), nunca con clases de Tailwind por dentro (regla del ADR-0005).
@@ -295,6 +295,8 @@ el ADR-0005).
 - Como todos los colores salen de `light-dark()`, **no hay que escribir `dark:` en cada clase**. `dark:` se
   reserva para excepciones (por ejemplo, quitar sombras en oscuro: `shadow-sm dark:shadow-none`).
 - En oscuro, las tarjetas no llevan sombra; se separan con borde `outline-variant`.
+- Ojo: la variante `dark:` solo actúa con la clase `theme-dark`, no con el modo oscuro del sistema. El botón
+  de tema (mini reto del apunte 04) debe poner siempre una de las dos clases.
 
 ## 8. Componentes base
 
@@ -391,7 +393,8 @@ navegación. Un panel de administración queda fuera de v1.
 
 - [ ] **Símbolo del logo:** hoy es un mini indicador semicircular; puede confundirse con el indicador de match.
   Decidir antes de la 1.4 (README) si se mantiene o se cambia.
-- [ ] Verificar en la 0.1.7 lo marcado en §5 (`light-dark()` en `$overrides`, roles de `brand-family`).
+- [x] Verificado en la 0.1.7 lo marcado en §5 (`light-dark()` en `$overrides`, roles de `brand-family`).
+- [ ] Botón de tema claro/oscuro (§7): mini reto del apunte 04.
 - [x] Mini reto del apunte 03: columna "Contraste oscuro" de §2 completada.
 - [ ] Variante "Editar postulación": mismo diálogo que "Nueva postulación" con los datos cargados y el botón
   "Eliminar" (no tiene maqueta propia).

@@ -1,0 +1,33 @@
+<main class="mx-auto flex max-w-xl flex-col gap-6 p-5">
+  <header class="flex flex-col gap-1">
+    <h1 class="font-display text-4xl font-extrabold tracking-tight">Tus postulaciones</h1>
+    <p class="text-on-surface-variant">Página temporal para comprobar el tema Plaza.</p>
+  </header>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <button matButton="filled" type="button">Nueva postulación</button>
+    <button matButton="outlined" type="button">Cancelar</button>
+    <button matButton type="button">Analizar otra vacante</button>
+  </div>
+
+  <section class="bg-surface-container rounded-panel p-3">
+    <article class="bg-surface-container-low rounded-card flex flex-col gap-2 p-3.5 shadow-sm">
+      <p class="text-on-surface-variant text-sm">Empresa de ejemplo · Lima</p>
+      <h2 class="font-display text-lg font-bold">Asistente de marketing</h2>
+
+      <div class="flex flex-wrap gap-2 text-sm font-semibold">
+        <span class="bg-tertiary text-on-tertiary rounded-full px-3 py-1 font-bold">Match 78</span>
+
+        @for (skill of metSkills(); track skill) {
+          <span class="bg-primary-container text-on-primary-container rounded-full px-3 py-1">✓ {{ skill }}</span>
+        }
+
+        @for (skill of missingSkills(); track skill) {
+          <span class="border-on-surface-variant rounded-full border-[1.5px] border-dashed px-3 py-1">+ {{ skill }}</span>
+        }
+      </div>
+    </article>
+  </section>
+</main>
+
+<router-outlet />

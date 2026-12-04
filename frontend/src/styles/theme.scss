@@ -1,0 +1,66 @@
+@use '@angular/material' as mat;
+@use './theme-colors' as cp; 
+
+html {
+  color-scheme: light dark;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: cp.$primary-palette,
+        tertiary: cp.$tertiary-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: 'Figtree',
+        brand-family: 'Bricolage Grotesque',
+        bold-weight: 700,
+        medium-weight: 600,
+        regular-weight:400,
+      ),
+      density: 0,
+    ),
+    $overrides: (
+      primary: light-dark(#6b3fa0, #cdb4f5),
+      on-primary: light-dark(#ffffff, #17121f),
+      primary-container: light-dark(#ede4fa, #3a2f4a),
+      on-primary-container: light-dark(#4a2a75, #e7dafb),
+      tertiary: light-dark(#f2a03d, #f6b866),
+      on-tertiary: light-dark(#1e1530, #1e1530),
+      tertiary-container: light-dark(#fef3e2, #3a2e1c),
+      on-tertiary-container: light-dark(#1e1530, #f1ecf7),
+      background: light-dark(#f7f5fb, #17121f),
+      surface: light-dark(#f7f5fb, #17121f),
+      on-surface: light-dark(#1e1530, #f1ecf7),
+      on-surface-variant: light-dark(#5b5368, #bfb4cf),
+      surface-container-low: light-dark(#ffffff, #221a2e),
+      surface-container: light-dark(#f0ebf7, #2d2439),
+      surface-container-high: light-dark(#e9e4f1, #3a2f4a),
+      outline: light-dark(#8a7f9c, #8f84a3),
+      outline-variant: light-dark(#e3ddee, #3a2f4a),
+      error: light-dark(#b3261e, #f2b8b5),
+      on-error: light-dark(#ffffff, #601410),
+      error-container: light-dark(#fceeee, #8c1d18),
+      on-error-container: light-dark(#8c1d18, #f9dedc),
+      inverse-surface: light-dark(#322a3f, #f1ecf7),
+      inverse-on-surface: light-dark(#f1ecf7, #322a3f),
+      inverse-primary: light-dark(#f6b866, #6b3fa0),
+    )
+  );
+}
+
+// Manual theme switch 
+html.theme-dark {
+  color-scheme: dark;
+}
+
+html.theme-light {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-large);
+}
