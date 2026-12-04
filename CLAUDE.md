@@ -59,6 +59,7 @@ CareerPilot/
 │   ├── ROADMAP.md      # plan y estado — se actualiza al cerrar CADA sesión
 │   ├── ARCHITECTURE.md # diagramas Mermaid
 │   ├── SETUP-WINDOWS.md
+│   ├── design/         # DESIGN.md (tokens, tema M3 + Tailwind); mockups/ es privado (ignorado por git)
 │   ├── adr/            # NNNN-titulo.md (plantilla en 0000-template.md)
 │   └── aprendizaje/    # NN-nombre-feature.md (un apunte por feature)
 ├── .github/workflows/  # CI/CD

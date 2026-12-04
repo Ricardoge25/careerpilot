@@ -98,7 +98,7 @@ respondió `JSON path "$.status" expected:<DOWN> but was:<UP>`, con el archivo y
 - **Failure**: una aserción no se cumplió (el código hace algo distinto de lo esperado).
 - **Error**: excepción inesperada antes de comprobar (p. ej. `NullPointerException`, contexto que no arranca).
 
-Un solo test fallido provoca `BUILD FAILURE`: es lo que en la 0.1.11 bloqueará un PR en CI.
+Un solo test fallido provoca `BUILD FAILURE`: es lo que en la 0.1.12 bloqueará un PR en CI.
 
 ## 4. Comandos usados
 

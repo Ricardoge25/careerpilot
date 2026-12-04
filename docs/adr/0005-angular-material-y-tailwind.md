@@ -26,7 +26,7 @@ no se usa para maquetar y Tailwind no se usa para reconstruir componentes que Ma
 - ✅ Componentes accesibles listos para usar y maquetación rápida con clases utilitarias.
 - ✅ Habilidades muy demandadas en ofertas de trabajo de Angular.
 - ⚠️ Pueden chocar estilos: el reseteo base de Tailwind (*preflight*) cambia estilos de elementos HTML que
-  Material también toca. Hay que revisar la integración al instalarlas (tarea 0.1.6) y probar botones,
+  Material también toca. Hay que revisar la integración al instalarlas (tarea 0.1.7) y probar botones,
   inputs y tipografía.
 - ⚠️ Regla de uso para evitar un caos de estilos: no mezclar clases de Tailwind para "re-estilar" por dentro
   un componente de Material; para personalizarlo, usar sus *design tokens* o variables de tema.

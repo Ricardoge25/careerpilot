@@ -172,7 +172,7 @@ fnm list
 
 ### 3.3 Cómo se usa en la práctica
 
-- En la carpeta `frontend/` de CareerPilot crearemos un `.nvmrc` con `24` (tarea 0.1.6). Al hacer `cd frontend`,
+- En la carpeta `frontend/` de CareerPilot crearemos un `.nvmrc` con `24` (tarea 0.1.7). Al hacer `cd frontend`,
   fnm cambia a Node 24 solo.
 - En tus otros proyectos sigue funcionando Node 22. Si alguno necesita otra versión, crea un `.nvmrc` allí con
   esa versión, o corre `fnm use 22` a mano.
@@ -182,7 +182,7 @@ fnm list
 
 **No hace falta actualizar el CLI global.** Dentro de un proyecto Angular, `ng` usa siempre la versión de su
 `node_modules`. Para *crear* el proyecto CareerPilot usaremos `npx`, que descarga el CLI 22 solo para ese
-comando (tarea 0.1.6):
+comando (tarea 0.1.7):
 
 ```powershell
 npx @angular/cli@22 version
@@ -353,8 +353,8 @@ que el plugin lo encuentre.
 | Servicio | Para qué | Cuándo | ⚠️ Evitar cobros |
 |---|---|---|---|
 | GitHub | Repo público, Actions, GHCR | 0.1.3 | Repo público = Actions sin límite de minutos |
-| Render | Backend Docker | 0.1.9 | Elegir plan **Free**; no añadir tarjeta |
-| Netlify | Frontend | 0.1.10 | Plan Free; revisar límites de build/ancho de banda |
+| Render | Backend Docker | 0.1.10 | Elegir plan **Free**; no añadir tarjeta |
+| Netlify | Frontend | 0.1.11 | Plan Free; revisar límites de build/ancho de banda |
 | Neon | PostgreSQL + pgvector | 0.2.9 | Plan Free no cobra excesos: al llenarse, bloquea escrituras |
 | Google AI Studio | API key de Gemini | 0.5.6 | **No activar facturación** (Cloud Billing) en el proyecto |
 | AWS | v2 (Terraform) | 2.8 | Crear **AWS Budgets** antes de nada, MFA en root, `terraform destroy` al terminar |
