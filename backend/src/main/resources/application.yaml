@@ -8,4 +8,8 @@ app:
     allowed-origins:
       ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
 
+server:
+  port: ${PORT:8080}
+
+
 
