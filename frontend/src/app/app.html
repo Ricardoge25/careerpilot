@@ -2,6 +2,19 @@
   <header class="flex flex-col gap-1">
     <h1 class="font-display text-4xl font-extrabold tracking-tight">Tus postulaciones</h1>
     <p class="text-on-surface-variant">Página temporal para comprobar el tema Plaza.</p>
+    <p role="status" class="font-semibold" [class.text-error]="serverStatus() === 'error'">
+      @switch (serverStatus()) {
+        @case ('checking') {
+          Comprobando el servidor...
+        }
+        @case ('ok') {
+          Servidor: OK
+        }
+        @case ('error') {
+          No pudimos conectar con el servidor. Revisa que esté encendido.
+        }
+      }
+    </p>
   </header>
 
   <div class="flex flex-wrap items-center gap-3">
