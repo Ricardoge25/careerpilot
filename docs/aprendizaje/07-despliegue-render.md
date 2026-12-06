@@ -18,7 +18,7 @@ La configuración vive en el panel de Render, no en el repositorio. Esta tabla e
 | Instance Type | Free | 0 USD. |
 | Health Check Path | `/api/health` | Render comprueba que la versión nueva responde. |
 | Auto-Deploy | Activado | Cambiará en la 0.1.13. |
-| Variables de entorno | Ninguna todavía | `CORS_ALLOWED_ORIGINS` llega en la 0.1.11. |
+| Variables de entorno | `CORS_ALLOWED_ORIGINS` | Se añadió en la 0.1.11 con la URL de Netlify. |
 
 ## 2. Del merge al request
 
@@ -38,7 +38,7 @@ Al hacer un request:
 Comprobado el 2026-12-05: `/api/health` respondió `200` en 0,29 s con el servicio despierto, y
 `/api/version` devolvió `0.0.1-SNAPSHOT`.
 
-**Pendiente de medir:** el arranque en frío y la memoria en Render. Se hará en la 0.1.11.
+**Pendiente de medir:** el arranque en frío y la memoria en Render (ver apunte 08).
 
 ## 3. Límites del plan gratuito
 
@@ -81,18 +81,17 @@ Git:
 - [x] `git log --oneline -3`: los tres últimos commits, uno por línea.
 - [ ] `git add docs`, `git commit`, `git push -u origin docs/deploy-render`, `gh pr create`.
 
-## 6. Mini reto (15-30 min): `frontend/netlify.toml`
+## 6. Mini reto (15-30 min): primer job de CI del backend
 
-Es el primer trozo de la 0.1.11: describir en un archivo cómo construye Netlify el frontend.
+Resuelto dentro de la 0.1.11 (el `netlify.toml`). El siguiente trozo real es la 0.1.12: un workflow de GitHub
+Actions que ejecute los tests del backend en cada PR.
 
 Pistas:
-- En `[build]` define `command` y `publish`. Corre `npm run build` y mira en qué carpeta de `dist/` queda
-  `index.html`; `publish` es relativo a `frontend/`.
-- Añade un bloque `[[redirects]]` con `from = "/*"`, `to = "/index.html"` y `status = 200`, para que las rutas
-  de Angular funcionen al recargar.
-- La versión de Node ya está en `.nvmrc`.
-- Todavía no conectes el sitio en Netlify.
-- Commit sugerido: `ci(frontend): add Netlify build configuration`.
+- Crea `.github/workflows/ci.yml` con `on: pull_request` y un job `backend` en `ubuntu-latest`.
+- Pasos: `actions/checkout`, `actions/setup-java` (Temurin 21, `cache: maven`) y `./mvnw -B verify`.
+- Usa `working-directory: backend` en el paso de Maven.
+- El wrapper no es ejecutable en git: ya lo vimos en el `Dockerfile`, hace falta `chmod +x mvnw`.
+- Commit sugerido: `ci: run backend tests on pull requests`.
 
 ## 7. Preguntas de entrevista
 
