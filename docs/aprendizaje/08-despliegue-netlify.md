@@ -41,6 +41,10 @@ la de desarrollo y lo reemplaza por `environment.development.ts` (`fileReplaceme
 ejecuta. `ignore` es un comando: si termina con código `0`, Netlify **omite** el despliegue; así un cambio solo
 en `docs/` o en el backend no gasta créditos.
 
+**Ojo:** el comando `ignore` se ejecuta **dentro de la carpeta base** (`frontend/`). La primera versión usaba
+rutas desde la raíz (`-- frontend/ netlify.toml`), que desde `frontend/` no existen: Git veía "sin cambios" y
+Netlify omitía todos los builds. La versión correcta usa `-- . ../netlify.toml` (ver apunte 10).
+
 ### Redirección para una SPA
 Angular maneja sus rutas en el navegador. Si alguien recarga `/tablero`, Netlify no tiene ese archivo; la regla
 `/* → /index.html` con estado `200` entrega la app y Angular resuelve la ruta.
