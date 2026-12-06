@@ -41,4 +41,38 @@ describe('App', () => {
 
     expect(page.querySelector('[role="status"]')?.textContent).toContain('No pudimos conectar');
   });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('should tell the user the server is waking up when it is slow', () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(App);
+    TestBed.inject(HttpTestingController).expectOne(`${environment.apiUrl}/api/health`);
+
+    vi.advanceTimersByTime(3000);
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('[role="status"]')?.textContent).toContain('despertando');
+  });
+
+  it('should check again when the retry button is pressed', async () => {
+    const fixture = TestBed.createComponent(App);
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne(`${environment.apiUrl}/api/health`).error(new ProgressEvent('error'));
+    await fixture.whenStable();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const retry = Array.from(page.querySelectorAll('button')).find((button) =>
+      button.textContent?.includes('Comprobar de nuevo'),
+    );
+    expect(retry).toBeDefined();
+    retry?.click();
+    http.expectOne(`${environment.apiUrl}/api/health`).flush({ status: 'UP' });
+    await fixture.whenStable();
+
+    expect(page.querySelector('[role="status"]')?.textContent).toContain('Servidor: OK');
+  });
 });
