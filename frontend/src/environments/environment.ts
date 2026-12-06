@@ -1,4 +1,3 @@
 export const environment = {
-  // TODO(0.1.11): set the Render URL when the backend is deployed
-  apiUrl: '',
+  apiUrl: 'https://careerpilot-api-e842.onrender.com',
 };

@@ -7,6 +7,9 @@
         @case ('checking') {
           Comprobando el servidor...
         }
+        @case ('waking') {
+          El servidor estaba dormido y está despertando. Puede tardar cerca de un minuto.
+        }
         @case ('ok') {
           Servidor: OK
         }
@@ -15,6 +18,11 @@
         }
       }
     </p>
+    @if (serverStatus() === 'error') {
+      <div>
+        <button matButton="outlined" type="button" (click)="checkServer()">Comprobar de nuevo</button>
+      </div>
+    }
   </header>
 
   <div class="flex flex-wrap items-center gap-3">

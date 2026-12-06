@@ -1,0 +1,15 @@
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist/careerpilot-web/browser"
+  # Skip the build (and the 15 credits) when neither the frontend nor this file changed
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- frontend/ netlify.toml"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Angular handles its own routes: any path serves index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
