@@ -2,8 +2,8 @@
   base = "frontend"
   command = "npm run build"
   publish = "dist/careerpilot-web/browser"
-  # Skip the build (and the 15 credits) when neither the frontend nor this file changed
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- frontend/ netlify.toml"
+  # Runs inside the base directory (frontend/): "." is the frontend, "../netlify.toml" this file
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../netlify.toml"
 
 [build.environment]
   NODE_VERSION = "24"
