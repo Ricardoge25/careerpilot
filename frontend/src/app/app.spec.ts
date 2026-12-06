@@ -27,7 +27,7 @@ describe('App', () => {
   it('should render the page heading', async () => {
     const page = await renderWith((request) => request.flush({ status: 'UP' }));
 
-    expect(page.querySelector('h1')?.textContent).toContain('Tus postulaciones');
+    expect(page.querySelector('h1')?.textContent).toContain('Otro titulo');
   });
 
   it('should show that the server is OK', async () => {
