@@ -1,0 +1,30 @@
+# Local development infrastructure for CareerPilot.
+# Usage (from the repository root):
+#   docker compose -f infra/docker/docker-compose.yml up -d
+name: careerpilot
+
+services:
+  postgres:
+    # Official Postgres 17 image with the pgvector extension preinstalled.
+    # Pinned version so every machine gets exactly the same database.
+    image: pgvector/pgvector:0.8.7-pg17
+    container_name: careerpilot-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-careerpilot}
+      POSTGRES_USER: ${POSTGRES_USER:-careerpilot}
+      # Required: compose stops with this message if it is missing from .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/docker/.env}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # SQL scripts here run only once, when the volume is empty
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
