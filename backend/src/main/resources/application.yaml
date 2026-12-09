@@ -7,6 +7,14 @@ spring:
       ddl-auto: validate
     # Do not keep the database session open while rendering the response
     open-in-view: false
+  datasource:
+    hikari:
+      # Small pool: enough for a demo, saves memory on a 512 MB instance
+      maximum-pool-size: 5
+      # Keep no permanent idle connections so Neon can scale to zero
+      minimum-idle: 0
+      # Close idle connections after 1 minute, before the 2-minute keeplive
+      idle-timeout: 60000
 
 app:
   version: "0.0.1-SNAPSHOT"
