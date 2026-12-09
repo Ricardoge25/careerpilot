@@ -1,6 +1,12 @@
 spring:
   application:
     name: careerpilot-backend
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that entities match it
+    hibernate:
+      ddl-auto: validate
+    # Do not keep the database session open while rendering the response
+    open-in-view: false
 
 app:
   version: "0.0.1-SNAPSHOT"
