@@ -43,6 +43,8 @@ Sumado al tiempo en que Render levanta el contenedor, quien llegue con el servid
 minuto. El frontend no corta la petición y muestra el aviso "despertando". Queda pendiente medir el arranque
 en frío completo y valorar optimizaciones.
 
+**Primera medida (2026-12-09):** `/api/health` con el servidor dormido respondió en **98,5 s**.
+
 ## 5. Mini reto (opcional, 15-30 min)
 
 Mide el arranque en frío: deja la app sin usar más de 15 minutos y cronometra la primera respuesta.

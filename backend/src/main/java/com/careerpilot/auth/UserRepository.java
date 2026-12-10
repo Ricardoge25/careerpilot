@@ -6,6 +6,8 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
+    boolean existsByEmail(String email);
+
     // Spring Data builds the query from the method name
     Optional<User> findByEmail(String email);
 }

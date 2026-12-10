@@ -29,7 +29,7 @@ public class User {
 
     public User(String email, String passwordHash) {
         // Same rule as the database check constraint: lowercase emails
-        this.email = email.strip().toLowerCase(Locale.ROOT);
+        this.email = normalizeEmail(email);
         this.passwordHash = passwordHash;
         this.createdAt = Instant.now();
     }
@@ -48,5 +48,10 @@ public class User {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    // Same rule as the database check constraint: lowercase emails
+    static String normalizeEmail(String email) {
+        return email.strip().toLowerCase(Locale.ROOT);
     }
 }
