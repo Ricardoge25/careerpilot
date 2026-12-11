@@ -11,7 +11,7 @@ siguiente (no ejercicios aislados). Leyenda: ✅ hecho · 🔄 en curso · ⬜ p
 | v0.3 | Tracker Kanban de postulaciones | 6-8 |
 | v0.4 | CV en PDF → texto → fragmentos + embeddings | 9-10 |
 | v0.5 | Análisis de vacante + match semántico explicado | 11-13 |
-| v1 | MVP publicable (pulido, seguridad, demo) | 14-15 |
+| v1 | MVP publicable (pulido, seguridad, privacidad y aspectos legales, demo) | 14-17 |
 | v2 | IA avanzada, observabilidad, MCP, AWS | 16+ |
 
 ---
@@ -84,16 +84,25 @@ siguiente (no ejercicios aislados). Leyenda: ✅ hecho · 🔄 en curso · ⬜ p
 | 0.5.6 ⬜ | Perfil `gemini`: Flash-Lite para extracción; reintentos con backoff ante 429; timeouts | 2 | Simulando 429, se reintenta y finalmente responde o da error claro | Resiliencia, Spring Retry, rate limits |
 | 0.5.7 ⬜ | Cuota diaria de análisis por usuario (p. ej. 10/día) | 2 | El 11.º análisis del día responde 429 con mensaje en español | Rate limiting de negocio |
 | 0.5.8 ⬜ | Angular: pantalla "Analizar vacante" con resultado visual y botón "Guardar en tracker" | 3 | Flujo completo desde la UI | Componentes de presentación, chips, progreso |
+| 0.5.9 ⬜ | Anonimizar los datos personales del CV (nombre, correo, teléfono, dirección) antes de enviarlo a Gemini; verificar en los términos vigentes si la capa gratuita usa el contenido para entrenar o lo revisan personas; ADR | 3 | Test unitario: un texto con correo y teléfono sale con marcadores (`[EMAIL]`, `[PHONE]`); ningún log ni prompt enviado contiene esos datos | Minimización de datos, privacidad desde el diseño, expresiones regulares |
 
-## v1 — MVP publicable (semanas 14-15)
+## v1 — MVP publicable (semanas 14-17)
 
 | # | Tarea | h | Hecho cuando | Aprendo |
 |---|---|---|---|---|
-| 1.1 ⬜ | Revisión de seguridad (`/security-review`), CORS estricto, headers, límites de tamaño | 2 | Sin hallazgos críticos | OWASP Top 10 básico |
+| 1.1 ⬜ | Revisión de seguridad (`/security-review`), CORS estricto, headers, límites de tamaño, límite de intentos en login y registro, prompt injection | 3 | Sin hallazgos críticos; el intento N+1 de login seguido responde 429 | OWASP Top 10 básico, fuerza bruta, prompt injection |
 | 1.2 ⬜ | Manejo de errores y estados vacíos/cargando en toda la UI | 2 | Ninguna pantalla queda en blanco ante errores | UX de errores |
 | 1.3 ⬜ | Cuenta demo con datos de ejemplo + botón "Probar demo" | 2 | Un reclutador entra sin registrarse | Seeds, perfiles |
+| 1.6 ⬜ | Política de tratamiento de datos y términos de uso (páginas públicas) + casilla de aceptación obligatoria en el registro; guardar fecha y versión aceptada | 3 | No se puede registrar sin aceptar; la BD guarda versión y fecha | Habeas Data (Ley 1581 de 2012), consentimiento, transferencia internacional de datos |
+| 1.7 ⬜ | "Eliminar mi cuenta": borrado completo (usuario, postulaciones, fragmentos y embeddings del CV) | 2 | Test de integración: tras borrar no queda ninguna fila del usuario | Derecho de supresión, transacciones, borrado en cascada |
+| 1.8 ⬜ | `SECURITY.md` + Dependabot + CodeQL + escaneo de secretos con bloqueo en push | 1-2 | GitHub muestra las cuatro protecciones activas | Seguridad de la cadena de suministro |
+| 1.9 ⬜ | Logs sin datos personales (CV, contraseñas, tokens) + `docs/INCIDENTES.md` (rotar secretos, avisar a usuarios y a la SIC) | 2 | Revisión de logs sin datos personales; plan escrito | Observabilidad segura, respuesta a incidentes |
+| 1.10 ⬜ | Buscar "CareerPilot" en marcas (SIC) e internet | 1 | Resultado documentado; decidir si se mantiene el nombre | Propiedad intelectual básica |
+| 1.11 ⬜ | Revisión legal (p. ej. consultorio jurídico universitario, gratuito) antes de difundir la app | — | Observaciones aplicadas | Cumplimiento normativo |
 | 1.4 ⬜ | README con GIF, diagrama, badges de CI y enlace a la demo | 2 | README listo para portafolio | Comunicación técnica |
 | 1.5 ⬜ | Etiqueta `v1.0.0` + release notes + post de LinkedIn | 1 | Release publicada en GitHub | SemVer, releases |
+
+> Las tareas 1.6 a 1.11 (y la 0.5.9) van **antes** de la 1.5: no se difunde la app sin ellas.
 
 ## v2 — IA avanzada, observabilidad y cloud (semana 16+)
 
@@ -133,3 +142,4 @@ siguiente (no ejercicios aislados). Leyenda: ✅ hecho · 🔄 en curso · ⬜ p
 | 2026-12-08 | 15 | PR #18 (`feat/local-database`) integrado; su despliegue falló al descargar Maven y pasó al repetirlo. 0.2.2: JPA + Flyway, perfil `dev`, `V1__create_users.sql`, `User` y `UserRepository`. 0.2.3: `TestcontainersConfiguration` y `UserRepositoryTest`; `mvnw verify` → 8 verdes. Variable `SPRING_AUTOCONFIGURE_EXCLUDE` en Render (producción aún sin base); apunte 12 | Commit + PR de `feat/users-schema` → **0.2.9 (Neon) antes de integrar la 0.2.4**, borrando la variable de Render. En v0.4, activar `vector` con una migración de Flyway. Pendiente: medir arranque en frío y memoria en Render; símbolo del logo; comprobar plugin jdtls-lsp |
 | 2026-12-08 | 16 | PR #19 (`feat/users-schema`) integrado. 0.2.9 (parcial, adelantada): base en Neon Free (PostgreSQL 17, `us-east-1`), variables `SPRING_DATASOURCE_*` en Render, retirada `SPRING_AUTOCONFIGURE_EXCLUDE`; Flyway aplicó V1 en producción; pool de HikariCP reducido; apunte 13. Spring tardó 80,6 s en arrancar en Render | Commit + PR de `feat/neon-database` → 0.2.4 registro con BCrypt. La 0.2.9 se cierra al verificar registro/login en la URL pública (tras 0.2.5). Pendiente: medir el arranque en frío completo y la memoria en Render, y valorar optimizar el arranque; símbolo del logo; comprobar plugin jdtls-lsp |
 | 2026-12-09 | 17 | PR #20 (`feat/neon-database`) integrado. 0.2.4: `POST /api/auth/register` (validación, BCrypt, `ProblemDetail`) con los tests escritos primero; `mvnw verify` → 12 verdes; probado en local (201 y 409); apunte 14. Arranque en frío medido: 98,5 s | PR de `feat/auth-register` integrado y registro verificado en la URL pública (usuario de prueba `demo@example.com`) → 0.2.5 login con JWT. Pendiente: reducir el arranque en frío y medir la memoria en Render; límite de peticiones al registro (en 1.1); símbolo del logo; comprobar plugin jdtls-lsp |
+| 2026-12-09 | 18 | Sesión de dudas de producto (sin código): stack vs. alternativas; Python solo para calibración (0.5.4) y evals (v2), fuera de producción; opciones móviles (responsive → PWA → Capacitor Android); aspectos legales y de seguridad → nuevas tareas 0.5.9 y 1.6-1.11, 1.1 ampliada, v1 pasa a semanas 14-17; monetización conversada (sin tareas) | 0.2.5 login con JWT. Antes de integrar: commit + PR de este cambio del ROADMAP (`docs/legal-security-roadmap`) |
