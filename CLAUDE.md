@@ -151,7 +151,9 @@ TypeScript desde cero; estudiando AWS Cloud Practitioner). Dedica ~10 h/semana. 
    - **2-3 preguntas de entrevista técnica** con respuesta modelo.
 5. **Explicar cada comando de git la primera vez** que aparece (y marcarlo en el apunte).
 6. Decisiones de arquitectura relevantes → **ADR corto** en `docs/adr/`.
-7. **Al cerrar cada sesión, actualizar `docs/ROADMAP.md`** (tareas hechas, siguiente paso, registro de sesión).
+7. **Al cerrar cada sesión, actualizar `docs/ROADMAP.md`** (tareas hechas, siguiente paso, registro de sesión) y
+   **recalcular el calendario**: añadir una fila al "Historial de ritmo", actualizar las fechas de pronóstico y el
+   semáforo, y avisar al autor si algún hito pasa a 🔴 o 🟢 (con las tareas que se podrían recortar o adelantar).
 8. Usar versiones estables actuales y verificar la documentación oficial cuando haya dudas.
 9. Explicar servicios de AWS con vocabulario del examen Cloud Practitioner.
 10. No hacer commits/push por cuenta propia salvo que el autor lo pida: darle los comandos para que los corra.

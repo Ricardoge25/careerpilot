@@ -4,15 +4,52 @@ Ritmo previsto: **~10 h/semana**. Cada tarea dura **1-3 h** y tiene un criterio 
 y el concepto principal que se aprende. Los mini retos de los apuntes son trozos reales de la tarea actual o
 siguiente (no ejercicios aislados). Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente.
 
-| Hito | Objetivo | Semanas estimadas |
+| Hito | Objetivo | Semanas | Fecha objetivo | Pronóstico (ritmo reciente) | Pronóstico (ritmo medio) | Estado |
+|---|---|---|---|---|---|---|
+| v0.1 | Cimientos + "hola mundo" desplegado de punta a punta | 1-2 | 2026-12-10 | **2026-12-06 (real)** | — | 🟢 4 días antes |
+| v0.2 | Base de datos + registro/login JWT | 3-5 | 2026-12-31 | 2027-01-03 | 2026-12-27 | 🟡 +3 días |
+| v0.3 | Tracker Kanban de postulaciones | 6-8 | 2027-01-21 | 2027-01-25 | 2027-01-07 | 🟡 +4 días |
+| v0.4 | CV en PDF → texto → fragmentos + embeddings | 9-10 | 2027-02-04 | 2027-02-12 | 2027-01-15 | 🔴 +8 días |
+| v0.5 | Análisis de vacante + match semántico explicado | 11-13 | 2027-02-25 | 2027-03-18 | 2027-01-30 | 🔴 +21 días |
+| v1 | MVP publicable (pulido, seguridad, privacidad y aspectos legales, demo) | 14-17 | 2027-03-25 | 2027-04-18 | 2027-02-13 | 🔴 +24 días |
+| v2 | IA avanzada, observabilidad, MCP, AWS | 16+ | — | — | — | Después del v1 |
+
+### Calendario y ritmo (actualizado el 2026-12-22, sesión 19)
+
+**Cómo se calcula** (para poder repetirlo al cerrar cada sesión):
+
+- **Semana 1 empezó el 2026-11-27** (primer commit). La *fecha objetivo* es el último día de la última semana
+  estimada del hito (semana *n* termina el día 7*n* − 1 desde esa fecha).
+- **Horas de plan** = suma de la columna *h* de las tareas hechas (en rangos, el punto medio). Hasta el v1 hay
+  **107,5 h** de plan; llevamos **34,5 h** (v0.1 completa y 0.2.1-0.2.5); quedan **73 h**.
+- **Ritmo medio** = horas de plan hechas ÷ semanas desde el inicio = 34,5 ÷ 3,6 = **9,7 h/semana**.
+- **Ritmo reciente** = horas de plan hechas desde el cierre de v0.1 (2026-12-06) ÷ semanas transcurridas =
+  10 ÷ 2,3 = **4,4 h/semana**. Es el que manda para el *Estado*, porque es el más prudente.
+- **Pronóstico** = hoy + horas de plan que faltan para cerrar el hito ÷ ritmo.
+- **Semáforo** sobre el ritmo reciente: 🟢 pronóstico 7 días o más **antes** del objetivo · 🟡 dentro de ±7 días ·
+  🔴 más de 7 días **después**.
+
+**Lectura de hoy:** el ritmo medio engaña, porque las dos primeras semanas fueron rápidas (24,5 h de plan en
+10 días). Desde entonces el avance ha sido de unas 4-5 h de plan por semana; sesión 18 fue solo de dudas y la 0.2.5
+tardó 13 días naturales en cerrarse. Si el ritmo sigue así, el v0.2 y el v0.3 llegan casi a tiempo, pero el v1 se
+retrasa unas 3,5 semanas. Si se recupera el ritmo previsto (~10 h/semana), el v1 se adelanta.
+
+**Qué hacer según el semáforo:**
+
+- **🔴 Atrasado → recortar o posponer.** Candidatas ya identificadas: 0.2.6 (Swagger, 1 h; pasa a v1) y reducir
+  los apuntes de tareas pequeñas. No se recortan seguridad, tests del backend ni las tareas legales previas a difundir.
+- **🟢 Adelantado → adelantar tareas independientes.** Candidatas: **1.11** (la revisión legal tiene tiempos de
+  espera: conviene pedir la cita con semanas de margen), 1.10 (búsqueda de marca, 1 h) y 1.8 (`SECURITY.md`,
+  Dependabot y CodeQL, 1-2 h).
+
+**Historial de ritmo** (una fila al cerrar cada sesión con avance):
+
+| Fecha | Horas de plan acumuladas | Qué cerró |
 |---|---|---|
-| v0.1 | Cimientos + "hola mundo" desplegado de punta a punta | 1-2 |
-| v0.2 | Base de datos + registro/login JWT | 3-5 |
-| v0.3 | Tracker Kanban de postulaciones | 6-8 |
-| v0.4 | CV en PDF → texto → fragmentos + embeddings | 9-10 |
-| v0.5 | Análisis de vacante + match semántico explicado | 11-13 |
-| v1 | MVP publicable (pulido, seguridad, privacidad y aspectos legales, demo) | 14-17 |
-| v2 | IA avanzada, observabilidad, MCP, AWS | 16+ |
+| 2026-12-06 | 24,5 | v0.1 completa (sesión 13) |
+| 2026-12-08 | 29,5 | 0.2.1, 0.2.2 y 0.2.3 (sesiones 14-15) |
+| 2026-12-09 | 31,5 | 0.2.4 (sesión 17) |
+| 2026-12-22 | 34,5 | 0.2.5 (sesión 19) |
 
 ---
 
@@ -143,4 +180,4 @@ siguiente (no ejercicios aislados). Leyenda: ✅ hecho · 🔄 en curso · ⬜ p
 | 2026-12-08 | 16 | PR #19 (`feat/users-schema`) integrado. 0.2.9 (parcial, adelantada): base en Neon Free (PostgreSQL 17, `us-east-1`), variables `SPRING_DATASOURCE_*` en Render, retirada `SPRING_AUTOCONFIGURE_EXCLUDE`; Flyway aplicó V1 en producción; pool de HikariCP reducido; apunte 13. Spring tardó 80,6 s en arrancar en Render | Commit + PR de `feat/neon-database` → 0.2.4 registro con BCrypt. La 0.2.9 se cierra al verificar registro/login en la URL pública (tras 0.2.5). Pendiente: medir el arranque en frío completo y la memoria en Render, y valorar optimizar el arranque; símbolo del logo; comprobar plugin jdtls-lsp |
 | 2026-12-09 | 17 | PR #20 (`feat/neon-database`) integrado. 0.2.4: `POST /api/auth/register` (validación, BCrypt, `ProblemDetail`) con los tests escritos primero; `mvnw verify` → 12 verdes; probado en local (201 y 409); apunte 14. Arranque en frío medido: 98,5 s | PR de `feat/auth-register` integrado y registro verificado en la URL pública (usuario de prueba `demo@example.com`) → 0.2.5 login con JWT. Pendiente: reducir el arranque en frío y medir la memoria en Render; límite de peticiones al registro (en 1.1); símbolo del logo; comprobar plugin jdtls-lsp |
 | 2026-12-09 | 18 | Sesión de dudas de producto (sin código): stack vs. alternativas; Python solo para calibración (0.5.4) y evals (v2), fuera de producción; opciones móviles (responsive → PWA → Capacitor Android); aspectos legales y de seguridad → nuevas tareas 0.5.9 y 1.6-1.11, 1.1 ampliada, v1 pasa a semanas 14-17; monetización conversada (sin tareas) | 0.2.5 login con JWT. Antes de integrar: commit + PR de este cambio del ROADMAP (`docs/legal-security-roadmap`) |
-| 2026-12-22 | 19 | PR #23 (`docs/legal-security-roadmap`) integrado. 0.2.5: `POST /api/auth/login` y `GET /api/auth/me` con JWT HS256 (Spring Security 7, resource server de Nimbus), cadena stateless, `JWT_SECRET` obligatorio, mismo mensaje y mismo coste de BCrypt para email inexistente; tests escritos primero (`AuthLoginTest`); `mvnw verify` → 20 verdes; probado en local; ADR-0008; apunte 15 | **Antes de integrar `feat/auth-login`:** crear `JWT_SECRET` (distinto al local) en Render. Después, verificar login en la URL pública para cerrar la 0.2.9 → UI de login (0.2.7 y 0.2.8; la 0.2.6 Swagger puede esperar). Pendiente: reducir el arranque en frío y medir la memoria en Render; límite de peticiones en login y registro (1.1); símbolo del logo; comprobar plugin jdtls-lsp |
+| 2026-12-22 | 19 | PR #23 (`docs/legal-security-roadmap`) integrado. 0.2.5: `POST /api/auth/login` y `GET /api/auth/me` con JWT HS256 (Spring Security 7, resource server de Nimbus), cadena stateless, `JWT_SECRET` obligatorio, mismo mensaje y mismo coste de BCrypt para email inexistente; tests escritos primero (`AuthLoginTest`); `mvnw verify` → 20 verdes; probado en local; ADR-0008; apunte 15; sección «Calendario y ritmo» con fechas objetivo, pronóstico y semáforo | **Antes de integrar `feat/auth-login`:** crear `JWT_SECRET` (distinto al local) en Render. Después, verificar login en la URL pública para cerrar la 0.2.9 → UI de login (0.2.7 y 0.2.8; la 0.2.6 Swagger puede esperar). Pendiente: reducir el arranque en frío y medir la memoria en Render; límite de peticiones en login y registro (1.1); símbolo del logo; comprobar plugin jdtls-lsp |
