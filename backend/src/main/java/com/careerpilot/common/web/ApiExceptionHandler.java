@@ -22,6 +22,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
   }
 
+  @ExceptionHandler(UnauthorizedException.class)
+  ProblemDetail handleUnauthorized(UnauthorizedException exception) {
+    return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
+  }
+
   // Adds an "errors" object with one message per invalid field
   @Override
   protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException exception, HttpHeaders headers, HttpStatusCode status, WebRequest request) {

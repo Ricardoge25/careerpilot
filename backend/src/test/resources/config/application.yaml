@@ -1,0 +1,4 @@
+# Extra settings for test only, The secret is fake and public on purpose
+app:
+  jwt:
+    secret: test-only-secret-not-used-in-production-0123456789

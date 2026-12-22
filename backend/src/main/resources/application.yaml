@@ -21,6 +21,10 @@ app:
   cors:
     allowed-origins:
       ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  jwt:
+    # No default on purpose: the app must not start without a real secret
+    secret: ${JWT_SECRET}
+    expiration: 2h
 
 server:
   port: ${PORT:8080}

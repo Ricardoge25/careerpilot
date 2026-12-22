@@ -7,8 +7,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+import com.careerpilot.auth.JwtConfig;
+import com.careerpilot.auth.SecurityConfig;
+import org.springframework.context.annotation.Import;
 
 @WebMvcTest(VersionController.class)
+@Import({SecurityConfig.class, JwtConfig.class})
 public class VersionControllerTest {
 
     @Autowired
@@ -19,7 +23,7 @@ public class VersionControllerTest {
         // Arrange + Act
         var result = mvc.get().uri("/api/version").exchange();
 
-        // Assert
+        // Assertk
         assertThat(result).hasStatusOk();
         assertThat(result).bodyJson().extractingPath("$.name").isEqualTo("careerpilot-backend");
         // añade aquí la comprobación del otro campo
