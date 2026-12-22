@@ -12,7 +12,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.RequestBuilder;
 
+import com.careerpilot.auth.JwtConfig;
+import com.careerpilot.auth.SecurityConfig;
+import org.springframework.context.annotation.Import;
+
 @WebMvcTest(HealthController.class)
+@Import({SecurityConfig.class, JwtConfig.class})
 public class HealthControllerTest {
 
     @Autowired

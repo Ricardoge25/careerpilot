@@ -10,7 +10,12 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+import com.careerpilot.auth.JwtConfig;
+import com.careerpilot.auth.SecurityConfig;
+import org.springframework.context.annotation.Import;
+
 @WebMvcTest(HealthController.class)
+@Import({SecurityConfig.class, JwtConfig.class})
 class CorsConfigTest {
 
     @Autowired
